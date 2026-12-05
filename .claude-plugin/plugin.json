@@ -1,0 +1,8 @@
+{
+  "name": "simplified-technical-spanish",
+  "description": "Unofficial skill that writes and reviews Spanish technical text with its own controlled-language rule set, modeled on the structure of ASD-STE100. Not a standard, and not endorsed by any academy or standards body.",
+  "version": "0.1.0",
+  "author": { "name": "Marc Molas" },
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-skills", "technical-writing", "controlled-language", "spanish"]
+}

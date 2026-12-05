@@ -1,0 +1,10 @@
+# sources/ is a private working library of third-party documents, most of them
+# copyrighted, kept only for research. It must never be committed or published.
+sources/
+
+# Never commit a PDF. Standards, theses and guides are third-party works whose
+# terms do not permit redistribution from this repository.
+*.pdf
+
+.DS_Store
+.claude/
