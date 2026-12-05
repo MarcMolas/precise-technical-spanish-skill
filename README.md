@@ -1,102 +1,89 @@
-# Simplified Technical Spanish skill
+# Simplified Technical Spanish
 
-## En español
+A Claude skill that makes Spanish technical documentation read like a flight manual.
 
-Este repositorio contiene una skill no oficial para Claude que redacta y revisa textos técnicos en un español controlado: un término para cada cosa, pocas formas verbales, oraciones cortas y una instrucción por paso. No es una norma. Sus 49 reglas son una adaptación propia que sigue la estructura de ASD-STE100, y ninguna academia ni organismo de normalización las ha revisado ni respaldado. Para trabajar necesita los datos técnicos del texto y, si existe, el glosario del proyecto, y conviene fijar antes la forma de instrucción, la variedad de español, el signo decimal y el esquema de etiquetas de seguridad. El aviso legal completo, en inglés, está en [NOTICE.md](NOTICE.md).
+The aerospace industry writes its maintenance manuals in **ASD-STE100 Simplified Technical English**: one meaning per word, 20 words per instruction, one command per sentence. A technician reads the step once and does the right thing. Spanish never got an equivalent.
 
-## What this is
+Spanish technical text fails in its own way. "Se procederá a la realización de la limpieza del filtro", where "Limpiar el filtro" does the work. A gerund at the end of each sentence. Fifty words before the first full stop. This skill applies the STE principles to Spanish grammar, in 49 rules:
 
-One unofficial skill for Claude. It helps write and review Spanish technical text in a controlled language: one term per thing, a closed set of verb forms, short active sentences, one instruction per step, and structured safety messages. The rule set has 49 rules in 9 families. The skill is in [`skills/simplified-technical-spanish/SKILL.md`](skills/simplified-technical-spanish/SKILL.md), with its reference files in [`skills/simplified-technical-spanish/references/`](skills/simplified-technical-spanish/references/).
-
-It works in two modes:
-
-- **Write.** From the facts you give (steps, values, tools, risks), it writes a procedure, a description, or a safety message in Spanish. It delivers the text, a term list, any recorded exceptions, and the questions it could not answer.
-- **Review.** It checks existing Spanish text and returns a findings table. Each finding cites a rule number, the original text, the problem, and a rewrite. Then it gives the full rewritten text.
-
-## What it is not
-
-- It is not a standard. No official controlled-Spanish standard equivalent to ASD-STE100 exists. This rule set is the skill's own adaptation.
-- It is not endorsed by, affiliated with, or reviewed by any language academy, standards body, or the authors whose work it draws on.
-- It is not a certified checker, and it does not produce a statement of compliance with any standard.
-- It does not replace a qualified reviewer. Its output is AI-assisted and can contain errors. The skill assists the person who writes, and a qualified person must review every text before use.
-- It does not check technical accuracy, and it does not assess risk. It fixes the language.
-- It is not for easy-to-read adaptation (Lectura Fácil) or for plain language in legal and administrative text. Those serve different readers with different rules.
-
-## Settings a project must fix
-
-Fix these once per document set, before the first sentence. If you give no answer, the skill uses the default and states it at the top of the output.
-
-| Setting | Default | Alternative |
-|---|---|---|
-| Instruction form | Infinitive: "Retirar el tornillo." | Usted imperative: "Retire el tornillo." |
-| Locale | Neutral international Spanish | One named country |
-| Decimal sign | Comma: "0,75 kW" | Point |
-| Safety-label scheme | ADVERTENCIA, PRECAUCIÓN, NOTA | PELIGRO, ADVERTENCIA, ATENCIÓN (ISO 3864-2), with a fourth word for property damage under ANSI Z535; PELIGRO, PRECAUCIÓN; or the project's own scheme |
-| Glossary | A term list built as the skill writes | The project glossary, which always wins |
-
-Never two instruction forms, two decimal signs, or two label schemes in one document set.
+- **One term per thing** - "tapa" every time, never "tapa", "cubierta", and "tapadera" for one part
+- **Hard sentence limits** - 25 words per instruction, 30 per description, counted
+- **One instruction per sentence** - sequences become numbered steps
+- **Infinitive commands, active voice** - "Retirar el tornillo", never "se retirará el tornillo"
+- **No gerund, no compound tenses** - "con la llave", never "usando la llave"
+- **Verbs, not nouns** - "Comprobar el nivel", never "efectuar una comprobación del nivel"
+- **Numbers and units by the regulation** - "12 500,5 L/h", "80 %", "25 N·m"
+- **A rule number on every finding** - and a source for every rule
 
 ## Install
 
-### As a Claude Code plugin
+```bash
+git clone https://github.com/MarcMolas/simplified-technical-spanish-skill.git
+cp -r simplified-technical-spanish-skill/skills/simplified-technical-spanish ~/.claude/skills/
+```
+
+Or as a Claude Code plugin:
 
 ```
 /plugin marketplace add MarcMolas/simplified-technical-spanish-skill
 /plugin install simplified-technical-spanish@simplified-technical-spanish
 ```
 
-### Manual copy
+## Use
 
-From a local copy of this repository, copy the skill folder into your user-level skills directory:
+Ask in Spanish or in English. The skill triggers on its own:
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/simplified-technical-spanish ~/.claude/skills/
+```
+Revisa este procedimiento y pásalo a español técnico simplificado.
 ```
 
-## How to use it
+```
+Redacta las instrucciones de montaje de la bomba con usted, para México.
+```
 
-Ask in plain words, in English or in Spanish. The report comes in the language you write in. The technical text is always Spanish. Examples:
+```
+Check the safety messages in docs/manual-es/ against the rules.
+```
 
-- "Revisa este procedimiento de mantenimiento y pásalo a español técnico simplificado. Usamos el infinitivo y no tenemos glosario."
-- "Redacta las instrucciones de montaje de la bomba con usted, para México y con punto decimal. El glosario está en docs/glosario.md."
-- "Rewrite this Spanish work instruction in controlled Spanish and give me the findings table in English."
-- "Check the safety messages in docs/manual-es/. Our label scheme is PELIGRO, ADVERTENCIA and ATENCIÓN."
+Two modes:
+- **Write** - from your facts (steps, values, tools, risks) to finished Spanish text
+- **Review** - a findings table with the rule each sentence breaks, then the full rewrite
 
-Every delivery starts with a settings line and ends with a status line in Spanish. The status line says that the text is AI-assisted, that it follows the skill's own rule set inspired by ASD-STE100, that it is not an official standard or a compliance check, and that a qualified person must review it before use.
+Four settings, fixed once for the document set: the instruction form (infinitive by default, or usted), the locale (neutral Spanish by default), the decimal sign, and the safety labels. Your project glossary always wins.
 
-## How the vocabulary works
+## Example
 
-There is no closed dictionary for controlled Spanish, and this skill does not invent one. Words come from three sources, in this order:
+**Before** (one 48-word sentence):
 
-1. **The project glossary.** It always wins, with its terms used exactly as written.
-2. **The starter list of preferred verbs.** One verb per action, for example "retirar" to take a part out and "comprobar" to confirm a condition.
-3. **Common Spanish words in their first meaning.**
+> Una vez que se haya detenido la bomba, cerrar la válvula de entrada (V1) y esperar a que la presión haya bajado a cero; a continuación se retirarán los cuatro tornillos de la tapa del alojamiento del filtro de la bomba de refrigerante usando la llave de 10 mm.
 
-Without a glossary, the skill builds a term list as it writes and delivers it with the text, as the first version of your glossary. A word is called incorrect only where the academies censure it. Every other swap is reported as a rule of this rule set.
+**After** (longest sentence: 14 words):
+
+> 1. Comprobar que la bomba de refrigerante está detenida.
+> 2. Cerrar la válvula de entrada (V1).
+> 3. Esperar hasta que la presión baje a cero.
+> 4. Retirar los cuatro tornillos de la tapa del filtro con la llave de 10 mm.
+
+Same facts. Four steps. Each one a command.
+
+The review names the rule behind each change: 5.2 (three instructions in one sentence), 3.6 (an instruction disguised with "se"), 3.5 (a gerund), 2.1 (six nouns in one noun group), 8.1 (a semicolon).
+
+## What it will not do
+
+It does not invent a torque value to complete a sentence, it asks. It does not call correct Spanish an error: "remover" is fine Spanish, and the finding says that "retirar" is the choice of this rule set. It does not assess risk: the facts of a hazard come from you. It does not touch marketing copy, which needs the persuasion that a controlled language removes.
 
 ## Where the rules come from
 
-The rule set keeps the rule families of ASD-STE100 Issue 9 (January 2025), its two safety levels, and its word-count conventions. It draws on two academic proposals for a controlled Spanish, and it defers to the Spanish language academies on correctness and to the Spanish units regulation on numbers and units. [`references/sources-guide.md`](skills/simplified-technical-spanish/references/sources-guide.md) gives the origin of every rule, marks which rules are the skill's own choices, and lists the sources and what was not used.
+No official controlled Spanish exists, so every rule states its origin: the structure of ASD-STE100, the limits and the verb system of Español Técnico Simplificado (Gobbi, Università di Bologna, 2014), the RAE, ASALE, and Fundéu for correctness, and Real Decreto 2032/2009 for numbers and units. The list is in [`sources-guide.md`](skills/simplified-technical-spanish/references/sources-guide.md).
 
-## Limits
+## En español
 
-- The rule set has not been validated on a corpus of documents or tested with readers.
-- Neutral international Spanish is a choice among existing words. It is not an invented variety, and a project for one country should name it.
-- Some positions attributed to the RAE and ASALE come from secondary reports, because the pages could not be read at the source. The skill marks them. Check them in the academies' own works before you quote them.
-- The worked example comes from one hardware domain: a coolant pump on a machine tool.
-- The output is AI-assisted and needs review by a qualified person. Safety messages in particular must be validated before use.
+Español técnico controlado para manuales, procedimientos e instrucciones. Un término para cada cosa, una instrucción por oración, verbos en infinitivo y 25 palabras como máximo por instrucción. Claude redacta o revisa el texto y cita la regla que incumple cada oración.
 
-## Legal notice
+## Attribution
 
-This repository is not affiliated with or endorsed by ASD, the STE Maintenance Group, the RAE, ASALE, Fundéu, ISO, or any author it cites. "ASD-STE100" is a registered EU trademark of ASD. The skill contains no sentence, clause, example, or word list from any source. The short wording from sources that remains, such as titles and signal words, is listed in the notice. The full notice, with each source, its rights status, and what this repository takes from it, is in [NOTICE.md](NOTICE.md).
+Modeled on ASD-STE100 Simplified Technical English, a standard and registered trademark of ASD. This is an independent skill with its own rule set, not an official standard. The rules are in the skill's own words, with its own examples. The sources and what each one supplies are in [NOTICE.md](NOTICE.md). The structure of the skill follows the authoring conventions of the rampstackco/claude-skills catalogue (MIT).
 
-## Contributing
+## License
 
-Contributions are welcome within strict rules: never add text, examples, rule wording, or dictionary entries from the sources, and write original Spanish examples that obey the skill's own rules. The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Licence
-
-MIT, see [LICENSE](LICENSE). The licence covers only the original text of this repository. It grants no rights in any of the works it cites or in the ASD-STE100 trademark.
-
-The structure of the skill follows the skill authoring conventions of the rampstackco/claude-skills catalogue (MIT).
+MIT © Marc Molas

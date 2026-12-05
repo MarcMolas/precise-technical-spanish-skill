@@ -1,14 +1,21 @@
 {
   "name": "simplified-technical-spanish",
-  "owner": { "name": "Marc Molas" },
-  "description": "One unofficial skill for writing and reviewing Spanish technical text in a controlled language. Not a standard.",
+  "owner": {
+    "name": "Marc Molas"
+  },
+  "description": "Simplified Technical Spanish for Claude: controlled Spanish for technical documentation.",
   "plugins": [
     {
       "name": "simplified-technical-spanish",
       "source": "./",
-      "description": "Writes and reviews Spanish technical text with its own rule set of 49 rules, modeled on ASD-STE100, with rule-cited findings. Unofficial and not a standard.",
+      "description": "Writes and reviews Spanish technical text with a rule set of 49 rules modeled on ASD-STE100, with rule-cited findings and the origin of every rule.",
       "category": "productivity",
-      "keywords": ["agent-skills", "technical-writing", "controlled-language", "spanish"]
+      "keywords": [
+        "agent-skills",
+        "technical-writing",
+        "controlled-language",
+        "spanish"
+      ]
     }
   ]
 }
