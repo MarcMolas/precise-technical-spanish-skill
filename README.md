@@ -86,4 +86,4 @@ Modeled on ASD-STE100 Simplified Technical English, a standard and registered tr
 
 ## License
 
-MIT © Marc Molas
+MIT © Marc Molas, [marc@mintid.net](mailto:marc@mintid.net)
