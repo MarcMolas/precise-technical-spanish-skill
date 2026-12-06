@@ -1,0 +1,400 @@
+# Invented Spanish sentence pairs for tests/test_traps.py: rule id, expected result (hit or none),
+# original, rewrite. A "hit" pair must make the rule report the unit; a "none" pair must not.
+rule	expect	original	rewrite
+vence	hit	La licencia de soporte vence el 30 de junio de 2027.	El cliente debe renovar la licencia de soporte antes del 30 de junio de 2027.
+vence	none	La factura vence a los 30 días de su emisión.	La factura vence 30 días después de su emisión.
+caduca	hit	El token de acceso caduca a los 15 minutos.	El servidor revoca el token de acceso a los 15 minutos.
+caduca	none	El token de acceso caduca a los 15 minutos de su emisión.	El token de acceso caduca 15 minutos después de su emisión.
+expira	hit	El certificado del servidor expira el 1 de marzo de 2027.	El certificado del servidor se revoca el 1 de marzo de 2027.
+expira	none	La sesión expira tras 30 minutos sin actividad.	La sesión caduca tras 30 minutos sin actividad.
+prescribe	hit	La acción de reclamación prescribe a los tres años.	La acción de reclamación caduca a los tres años.
+prescribe	none	La acción de reclamación prescribe a los tres años de la entrega.	La acción de reclamación prescribe tres años después de la entrega.
+debe	hit	El cliente debe enviar el token en cada petición.	El cliente envía el token en cada petición.
+debe	hit	Los operadores deben rotar la clave cada 90 días.	Los operadores deberían rotar la clave cada 90 días.
+debe	none	El cliente debe enviar el token en cada petición.	En cada petición, el cliente debe enviar el token.
+debe	none	El nodo debe de estar caído.	El nodo está caído, probablemente.
+debe	hit	Cuando el cliente deba renovar el certificado, el sistema le avisa.	Cuando el cliente renueve el certificado, el sistema le avisa.
+debera	hit	El adjudicatario deberá entregar el código fuente al finalizar el contrato.	El adjudicatario va a entregar el código fuente al finalizar el contrato.
+debera	none	El adjudicatario deberá entregar el código fuente y la documentación.	El adjudicatario deberá entregar el código fuente. También deberá entregar la documentación.
+deberia	hit	Los operadores deberían rotar la clave cada 90 días.	Los operadores deben rotar la clave cada 90 días.
+deberia	none	Los operadores deberían rotar la clave de firma cada 90 días.	Se recomienda que los operadores roten la clave de firma cada 90 días.
+puede	hit	El usuario puede exportar el informe en formato CSV.	El usuario podrá exportar el informe en formato CSV.
+puede	hit	Puede ocurrir que el nodo tarde en responder.	El nodo tarda en responder.
+puede	none	El usuario puede exportar el informe mensual en formato CSV.	El usuario puede exportar en formato CSV el informe mensual.
+podria	hit	Un corte de red podría retrasar la sincronización.	Un corte de red puede retrasar la sincronización.
+podria	none	Un corte de red podría retrasar la sincronización nocturna.	Es posible que un corte de red retrase la sincronización nocturna.
+deber-de	hit	El proceso debe de estar bloqueado por otra transacción.	El proceso debe estar bloqueado por otra transacción.
+deber-de	none	El proceso debe de estar bloqueado por otra transacción.	El proceso debe de estar bloqueado por una transacción distinta.
+deber-de	none	El deber de informar recae en el encargado.	El encargado tiene la obligación de informar.
+es-necesario	hit	Para activar la cuenta es necesario un correo verificado.	El usuario debe verificar su correo para activar la cuenta.
+es-necesario	none	Para activar la cuenta es necesario un correo verificado.	Para activar la cuenta se requiere un correo verificado.
+es-necesario	hit	Para la versión 3 será necesario un certificado nuevo.	Para la versión 3 el cliente deberá instalar un certificado nuevo.
+es-necesario	hit	Resulta necesario reiniciar el nodo tras el cambio.	El operador reinicia el nodo tras el cambio.
+plazo	hit	El proveedor corrige el defecto en el plazo de cinco días hábiles.	El proveedor corrige el defecto en cinco días hábiles.
+plazo	none	El proveedor corrige el defecto en el plazo de cinco días hábiles.	El proveedor corrige el defecto dentro del plazo de cinco días hábiles.
+dias-habiles	hit	La solicitud se resuelve en diez días hábiles.	La solicitud se resuelve en diez días.
+dias-habiles	none	La solicitud se resuelve en diez días hábiles.	La solicitud se resuelve en un máximo de diez días hábiles.
+dias-naturales	hit	El cliente puede desistir en catorce días naturales.	El cliente puede desistir en catorce días.
+dias-naturales	none	El cliente puede desistir en catorce días naturales.	El cliente puede desistir durante catorce días naturales.
+previsto	hit	Está previsto migrar la base de datos en enero de 2027.	La base de datos se migra en enero de 2027.
+previsto	none	Está previsto migrar la base de datos en enero de 2027.	La migración de la base de datos está prevista para enero de 2027.
+programado	hit	La copia de seguridad está programada para las 02:00 UTC.	La copia de seguridad está prevista para las 02:00 UTC.
+programado	none	La copia de seguridad está programada para las 02:00 UTC.	La copia de seguridad se ejecuta a las 02:00 UTC, según lo programado.
+se-espera	hit	Se espera que la carga se duplique en diciembre.	Es posible que la carga se duplique en diciembre.
+se-espera	none	Es probable que la carga se duplique en diciembre.	Probablemente la carga se duplicará en diciembre.
+vigente	hit	Aplique la versión vigente de la política de contraseñas.	Aplique la última versión de la política de contraseñas.
+vigente	none	Aplique la versión vigente de la política de contraseñas.	Aplique la política de contraseñas en su versión vigente.
+valido	hit	El sistema acepta solo certificados válidos.	El sistema acepta solo certificados vigentes.
+valido	none	El sistema acepta solo certificados válidos.	El sistema acepta únicamente certificados válidos.
+valido	none	El servidor valida la firma del cliente.	El servidor verifica la firma del cliente.
+garantizar	hit	El proveedor garantiza la disponibilidad del servicio.	El proveedor comprueba la disponibilidad del servicio.
+garantizar	none	El proveedor garantiza la disponibilidad del servicio.	La disponibilidad del servicio la garantiza el proveedor.
+asegurar	hit	El operador se asegura de que la réplica está sincronizada.	El operador comprueba la sincronización de la réplica.
+asegurar	none	El operador se asegura de que la réplica está sincronizada.	Antes del corte, el operador se asegura de que la réplica está sincronizada.
+vinculante	hit	El dictamen del comité es vinculante para ambas partes.	El dictamen del comité es obligatorio para ambas partes.
+vinculante	none	El dictamen del comité es vinculante para ambas partes.	Para ambas partes, el dictamen del comité es vinculante.
+normativo	hit	El anexo B es normativo.	El anexo B es obligatorio.
+normativo	none	Las referencias normativas están en el anexo B.	El anexo B recoge las referencias normativas.
+normativo	none	Cumpla la normativa de protección de datos.	Cumpla la ley de protección de datos.
+siempre-que	hit	El servicio reintenta el envío siempre que la cola tenga espacio.	El servicio reintenta el envío si la cola tiene espacio.
+siempre-que	none	El servicio reintenta el envío siempre que la cola tenga espacio.	Siempre que la cola tenga espacio, el servicio reintenta el envío.
+constar-de	hit	El paquete consta de un servidor, dos sensores y un cable.	El paquete incluye un servidor, dos sensores y un cable.
+constar-de	none	El paquete consta de un servidor, dos sensores y un cable.	El paquete se compone de un servidor, dos sensores y un cable.
+cubrir	hit	La firma cubre la cabecera y el cuerpo del mensaje.	La firma incluye la cabecera y el cuerpo del mensaje.
+cubrir	none	La firma cubre la cabecera y el cuerpo del mensaje.	La firma abarca la cabecera y el cuerpo del mensaje.
+entre-otros	hit	El registro guarda, entre otros, la dirección IP y la hora.	El registro guarda la dirección IP y la hora.
+entre-otros	none	El registro guarda, entre otros datos, la dirección IP y la hora.	El registro guarda la dirección IP y la hora, entre otros datos.
+varios	hit	Varios nodos devolvieron un error de tiempo de espera.	Algunos nodos devolvieron un error de tiempo de espera.
+varios	none	Varios nodos devolvieron un error de tiempo de espera.	Un error de tiempo de espera apareció en varios nodos.
+aproximado	hit	La migración dura unas 6 horas.	La migración dura 6 horas.
+aproximado	none	La migración dura aproximadamente 6 horas.	La migración dura unas 6 horas.
+exactitud	hit	La exactitud del sensor es de 0,5 °C.	La precisión del sensor es de 0,5 °C.
+exactitud	none	La exactitud del sensor es de 0,5 °C.	El sensor tiene una exactitud de 0,5 °C.
+precision	hit	La precisión del reloj es de un microsegundo.	La exactitud del reloj es de un microsegundo.
+precision	none	La precisión del reloj es de un microsegundo.	El reloj tiene una precisión de un microsegundo.
+preciso	hit	Es preciso reiniciar el servicio tras el cambio.	Hay que reiniciar el servicio tras el cambio.
+preciso	none	El valor preciso del umbral está en la tabla 3.	La tabla 3 da el valor preciso del umbral.
+unicamente	hit	El administrador únicamente puede leer los registros.	El administrador solo puede leer los registros.
+unicamente	none	El administrador únicamente puede leer los registros.	El administrador solamente puede leer los registros.
+en-su-caso	hit	El equipo de seguridad revisa el informe y, en su caso, bloquea la cuenta.	El equipo de seguridad revisa el informe y bloquea la cuenta.
+en-su-caso	none	El equipo de seguridad revisa el informe y, en su caso, bloquea la cuenta.	El equipo de seguridad revisa el informe y bloquea la cuenta si procede.
+sin-perjuicio	hit	Sin perjuicio de la garantía legal, el fabricante repara el equipo.	Además de la garantía legal, el fabricante repara el equipo.
+sin-perjuicio	none	Sin perjuicio de la garantía legal, el fabricante repara el equipo.	El fabricante repara el equipo, sin perjuicio de la garantía legal.
+definitivo	hit	Este es el informe definitivo de la auditoría.	Este es el último informe de la auditoría.
+definitivo	none	Este es el informe definitivo de la auditoría.	El informe definitivo de la auditoría es este.
+firme	hit	La sanción es firme desde el 3 de mayo.	La sanción es definitiva desde el 3 de mayo.
+firme	none	La sanción es firme desde el 3 de mayo.	Desde el 3 de mayo, la sanción es firme.
+firme	none	El contrato entra en vigor cuando el cliente lo firme.	El contrato entra en vigor con la firma del cliente.
+provisional	hit	La configuración provisional se mantiene hasta la auditoría.	La configuración temporal se mantiene hasta la auditoría.
+provisional	none	La configuración provisional se mantiene hasta la auditoría.	Hasta la auditoría se mantiene la configuración provisional.
+suspender	hit	El sistema suspende la cuenta tras cinco intentos fallidos.	El sistema bloquea la cuenta tras cinco intentos fallidos.
+suspender	none	El sistema suspende la cuenta tras cinco intentos fallidos.	Tras cinco intentos fallidos, el sistema suspende la cuenta.
+interrumpir	hit	La reclamación interrumpe el plazo de prescripción.	La reclamación suspende el plazo de prescripción.
+interrumpir	none	La reclamación interrumpe el plazo de prescripción.	El plazo de prescripción se interrumpe con la reclamación.
+revocar	hit	La autoridad revoca el certificado comprometido.	La autoridad anula el certificado comprometido.
+revocar	none	La autoridad revoca el certificado comprometido.	El certificado comprometido lo revoca la autoridad.
+anular	hit	El tribunal anula la adjudicación.	El tribunal cancela la adjudicación.
+anular	none	El tribunal anula la adjudicación.	La adjudicación queda anulada por el tribunal.
+rescindir	hit	Cualquiera de las partes puede rescindir el contrato con 30 días de preaviso.	Cualquiera de las partes puede cancelar el contrato con 30 días de preaviso.
+rescindir	hit	Cualquiera de las partes puede rescindir el contrato con 30 días de preaviso.	Cualquiera de las partes puede resolver el contrato con 30 días de preaviso.
+rescindir	none	Cualquiera de las partes puede rescindir el contrato con 30 días de preaviso.	Con 30 días de preaviso, cualquiera de las partes puede rescindir el contrato.
+resolver-contrato	hit	La parte cumplidora puede resolver el contrato por incumplimiento.	La parte cumplidora puede rescindir el contrato por incumplimiento.
+resolver-contrato	hit	La parte cumplidora puede resolver el contrato por incumplimiento.	La parte cumplidora puede cancelar el contrato por incumplimiento.
+resolver-contrato	none	La parte cumplidora puede resolver el contrato por incumplimiento.	Si hay incumplimiento, la parte cumplidora puede resolver el contrato.
+derogar	hit	La nueva instrucción deroga la circular de 2019.	La nueva instrucción elimina la circular de 2019.
+derogar	none	La nueva instrucción deroga la circular de 2019.	La circular de 2019 queda derogada por la nueva instrucción.
+en-desuso	hit	El método de autenticación básica está en desuso.	El método de autenticación básica está retirado.
+en-desuso	none	El método de autenticación básica está en desuso.	La autenticación básica es un método en desuso.
+pendiente	hit	La revisión de seguridad está pendiente.	La revisión de seguridad está en curso.
+pendiente	none	La revisión de seguridad está pendiente.	Queda pendiente la revisión de seguridad.
+en-curso	hit	La restauración de la copia está en curso.	La restauración de la copia está pendiente.
+en-curso	none	La restauración de la copia está en curso.	La copia se está restaurando y la restauración sigue en curso.
+entregado	hit	El mensaje se entrega al destinatario en menos de un segundo.	El mensaje se envía al destinatario en menos de un segundo.
+entregado	none	El mensaje se entrega al destinatario en menos de un segundo.	La entrega del mensaje al destinatario tarda menos de un segundo.
+recibido	hit	El servidor confirma cada pedido recibido.	El servidor confirma cada pedido enviado.
+recibido	none	El servidor confirma cada pedido recibido.	El servidor confirma la recepción de cada pedido.
+cerrado	hit	La incidencia 412 está cerrada.	La incidencia 412 está resuelta.
+cerrado	none	La incidencia 412 está cerrada.	Se ha cerrado la incidencia 412.
+resuelto	hit	El fallo de memoria está resuelto en la versión 3.2.	El fallo de memoria está cerrado en la versión 3.2.
+resuelto	none	El fallo de memoria está resuelto en la versión 3.2.	La versión 3.2 tiene el fallo de memoria resuelto.
+persistente	hit	La cola es persistente.	La cola es permanente.
+persistente	none	La cola es persistente.	La cola guarda los mensajes de forma persistente.
+desactualizado	hit	La caché devuelve datos desactualizados.	La caché devuelve datos caducados.
+desactualizado	none	La caché devuelve datos desactualizados.	Los datos que devuelve la caché están desactualizados.
+failover	hit	El failover a la región secundaria tarda dos minutos.	La recuperación en la región secundaria tarda dos minutos.
+failover	none	La conmutación por error a la región secundaria tarda dos minutos.	La conmutación por error tarda dos minutos en la región secundaria.
+aprovisionar	hit	El script aprovisiona un volumen de 100 GB.	El script configura un volumen de 100 GB.
+aprovisionar	none	El script aprovisiona un volumen de 100 GB.	El script aprovisiona y configura un volumen de 100 GB.
+abortar	hit	El instalador aborta la operación si falta espacio.	El instalador cancela la operación si falta espacio.
+abortar	none	El instalador aborta la operación si falta espacio.	Si falta espacio, el instalador aborta la operación.
+idempotente	hit	La operación PUT es idempotente.	La operación PUT es segura.
+idempotente	none	La operación PUT es idempotente.	PUT es una operación idempotente.
+concurrente	hit	El servidor atiende peticiones concurrentes.	El servidor atiende peticiones paralelas.
+concurrente	none	El servidor atiende peticiones concurrentes.	El servidor atiende peticiones de forma concurrente.
+bruto-neto	hit	El panel muestra los datos en bruto del sensor.	El panel muestra los datos del sensor.
+bruto-neto	none	El importe bruto incluye el impuesto.	El impuesto forma parte del importe bruto.
+depender	hit	El servicio de pagos depende de la base de datos de clientes.	El servicio de pagos usa la base de datos de clientes.
+depender	none	El servicio de pagos depende de la base de datos de clientes.	El servicio de pagos tiene una dependencia de la base de datos de clientes.
+tener-conocimiento	hit	El responsable notifica la brecha en 72 horas desde que tiene conocimiento de ella.	El responsable notifica la brecha en 72 horas desde que la conoce.
+tener-conocimiento	none	El responsable notifica la brecha en 72 horas desde que tiene conocimiento de ella.	El responsable notifica la brecha en 72 horas desde que la detecta.
+independiente	hit	Un auditor independiente revisa el sistema.	Un auditor revisa el sistema por separado.
+independiente	none	Un auditor independiente revisa el sistema.	El sistema lo revisa un auditor independiente.
+persona-fisica	hit	El servicio solo admite personas físicas.	El servicio solo admite personas.
+persona-fisica	none	El servicio solo admite personas físicas.	El servicio admite solo personas físicas.
+persona-fisica	hit	El servicio solo admite personas físicas.	El servicio solo admite personas jurídicas.
+persona-juridica	hit	La persona jurídica firma con su certificado.	La persona física firma con su certificado.
+persona-juridica	hit	La persona jurídica firma con su certificado.	La persona firma con su certificado.
+persona-juridica	none	Solo firman personas jurídicas.	Firman solo personas jurídicas.
+analogo	hit	El módulo B sigue un diseño análogo al del módulo A.	El módulo B sigue un diseño equivalente al del módulo A.
+analogo	none	El módulo B sigue un diseño análogo al del módulo A.	El diseño del módulo B es análogo al del módulo A.
+supervisar	hit	El técnico de guardia supervisa la migración.	El técnico de guardia monitoriza la migración.
+supervisar	none	El técnico de guardia supervisa la migración.	La migración la supervisa el técnico de guardia.
+controlar	hit	El agente controla el tráfico saliente.	El agente comprueba el tráfico saliente.
+controlar	none	El agente controla el tráfico saliente.	El tráfico saliente lo controla el agente.
+rastrear	hit	La aplicación rastrea la ubicación del dispositivo.	La aplicación monitoriza la ubicación del dispositivo.
+rastrear	none	La aplicación rastrea la ubicación del dispositivo.	La ubicación del dispositivo la rastrea la aplicación.
+notificar	hit	La administración notifica la resolución al interesado.	La administración informa al interesado de la resolución.
+notificar	none	La administración notifica la resolución al interesado.	La resolución se notifica al interesado.
+aprobar	hit	El comité aprueba el cambio.	El comité autoriza el cambio.
+aprobar	none	El comité aprueba el cambio.	El cambio lo aprueba el comité.
+autorizar	hit	El jefe de turno autoriza el despliegue.	El jefe de turno aprueba el despliegue.
+autorizar	none	El jefe de turno autoriza el despliegue.	El despliegue requiere la autorización del jefe de turno.
+homologar	hit	El laboratorio homologa el equipo de medida.	El laboratorio aprueba el equipo de medida.
+homologar	none	El laboratorio homologa el equipo de medida.	El equipo de medida está homologado por el laboratorio.
+responsable-tratamiento	hit	El responsable del tratamiento atiende las solicitudes de acceso.	El encargado del tratamiento atiende las solicitudes de acceso.
+responsable-tratamiento	none	El responsable del tratamiento atiende las solicitudes de acceso.	Las solicitudes de acceso las atiende el responsable del tratamiento.
+encargado-tratamiento	hit	El encargado del tratamiento conserva los datos durante el contrato.	El responsable del tratamiento conserva los datos durante el contrato.
+encargado-tratamiento	none	El encargado del tratamiento conserva los datos durante el contrato.	Durante el contrato, el encargado del tratamiento conserva los datos.
+solidariamente	hit	Las dos empresas responden solidariamente de los daños.	Las dos empresas responden conjuntamente de los daños.
+solidariamente	none	Las dos empresas responden solidariamente de los daños.	De los daños responden solidariamente las dos empresas.
+mancomunadamente	hit	Los titulares disponen de la cuenta mancomunadamente.	Los titulares disponen de la cuenta juntos.
+mancomunadamente	none	Los titulares disponen de la cuenta mancomunadamente.	La cuenta es mancomunada entre los titulares.
+conjuntamente	hit	Los dos administradores firman conjuntamente la orden.	Los dos administradores firman la orden.
+conjuntamente	none	Los dos administradores firman conjuntamente la orden.	La orden la firman conjuntamente los dos administradores.
+indemnizar	hit	El proveedor indemniza al cliente por la pérdida de datos.	El proveedor paga al cliente por la pérdida de datos.
+indemnizar	none	El proveedor indemniza al cliente por la pérdida de datos.	El proveedor abona una indemnización al cliente por la pérdida de datos.
+compensar	hit	La entidad compensa la deuda con el saldo a favor del cliente.	La entidad paga la deuda con el saldo a favor del cliente.
+compensar	none	La entidad compensa la deuda con el saldo a favor del cliente.	La deuda se compensa con el saldo a favor del cliente.
+ceder	hit	El responsable no cede los datos a terceros.	El responsable no envía los datos a terceros.
+ceder	none	El responsable no cede los datos a terceros.	El responsable no realiza ninguna cesión de datos a terceros.
+transferencia-internacional	hit	El contrato prohíbe la transferencia internacional de los datos.	El contrato prohíbe el envío de los datos fuera del país.
+transferencia-internacional	none	El contrato prohíbe la transferencia internacional de los datos.	El contrato no permite ninguna transferencia internacional de los datos.
+verificar	hit	El cliente verifica la firma del mensaje.	El cliente comprueba la firma del mensaje.
+verificar	none	El cliente verifica la firma del mensaje.	La firma del mensaje la verifica el cliente.
+validar	hit	La API valida el formato de la fecha.	La API verifica el formato de la fecha.
+validar	none	La API valida el formato de la fecha.	El formato de la fecha lo valida la API.
+autenticar	hit	El portal autentica al usuario con un certificado.	El portal identifica al usuario con un certificado.
+autenticar	none	El portal autentica al usuario con un certificado.	El usuario se autentica en el portal con un certificado.
+identificar	hit	El lector identifica al paciente por la pulsera.	El lector reconoce al paciente por la pulsera.
+identificar	none	El lector identifica al paciente por la pulsera.	La pulsera permite identificar al paciente en el lector.
+anonimo	hit	El informe usa datos anonimizados.	El informe usa datos seudonimizados.
+anonimo	none	El informe usa datos anonimizados.	Los datos del informe están anonimizados.
+seudonimo	hit	El estudio trabaja con datos seudonimizados.	El estudio trabaja con datos anónimos.
+seudonimo	none	El estudio trabaja con datos seudonimizados.	Los datos del estudio están seudonimizados.
+cifrar	hit	El cliente cifra el fichero antes de subirlo.	El cliente codifica el fichero antes de subirlo.
+cifrar	none	El cliente cifra el fichero antes de subirlo.	El fichero se cifra en el cliente antes de subirlo.
+cifrar	none	La cifra de ventas se publica cada mes.	Cada mes se publica la cifra de ventas.
+cifrar	none	Dicha cifra supera el presupuesto del trimestre.	Ese importe supera el presupuesto del trimestre.
+cifrar	none	Esta cifra es alta para un solo mes.	Este valor es alto para un solo mes.
+hash	hit	El servidor guarda el hash de la contraseña.	El servidor guarda la contraseña cifrada.
+hash	none	El servidor guarda el hash de la contraseña.	El servidor guarda la contraseña como hash.
+bloquear	hit	Al terminar el contrato, la entidad bloquea los datos del cliente.	Al terminar el contrato, la entidad suprime los datos del cliente.
+bloquear	none	Al terminar el contrato, la entidad bloquea los datos del cliente.	Al terminar el contrato, los datos del cliente quedan bloqueados.
+bloquear	none	Cada bloque de datos lleva una suma de control.	Cada bloque de datos tiene una suma de control.
+suprimir	hit	El sistema elimina las cuentas inactivas.	El sistema desactiva las cuentas inactivas.
+suprimir	none	El sistema elimina las cuentas inactivas.	El sistema borra las cuentas inactivas.
+conservar	hit	La empresa conserva las facturas durante seis años.	La empresa almacena las facturas durante seis años.
+conservar	none	La empresa conserva las facturas durante seis años.	Las facturas se conservan durante seis años.
+registrar	hit	El servidor registra cada acceso fallido.	El servidor audita cada acceso fallido.
+registrar	none	El servidor registra cada acceso fallido.	Cada acceso fallido queda en el registro del servidor.
+eficaz	hit	El filtro es eficaz contra el correo no deseado.	El filtro es eficiente contra el correo no deseado.
+eficaz	none	El filtro es eficaz contra el correo no deseado.	Contra el correo no deseado, el filtro es eficaz.
+eficiente	hit	El algoritmo nuevo es más eficiente.	El algoritmo nuevo es más eficaz.
+eficiente	none	El algoritmo nuevo es más eficiente.	El algoritmo nuevo tiene mayor eficiencia.
+firma-cualificada	hit	El contrato requiere firma electrónica cualificada.	El contrato requiere firma electrónica.
+firma-cualificada	none	El contrato requiere firma electrónica cualificada.	El contrato se firma con firma electrónica cualificada.
+firma-cualificada	hit	El contrato requiere firma electrónica cualificada.	El contrato requiere firma electrónica avanzada.
+firma-avanzada	hit	El trámite exige firma electrónica avanzada.	El trámite exige firma electrónica cualificada.
+firma-avanzada	hit	El trámite exige firma electrónica avanzada.	El trámite exige firma electrónica.
+firma-avanzada	none	El trámite exige firma electrónica avanzada.	Para el trámite se exige firma electrónica avanzada.
+firma-reconocida	hit	El trámite admite firma electrónica reconocida.	El trámite admite firma electrónica cualificada.
+firma-reconocida	none	El trámite admite firma electrónica reconocida.	Para el trámite se admite firma electrónica reconocida.
+expreso	hit	El tratamiento requiere el consentimiento expreso del paciente.	El tratamiento requiere el consentimiento claro del paciente.
+expreso	none	El tratamiento requiere el consentimiento expreso del paciente.	El paciente debe dar su consentimiento expreso para el tratamiento.
+amenaza	hit	El análisis identifica cada amenaza del sistema.	El análisis identifica cada riesgo del sistema.
+amenaza	none	El análisis identifica cada amenaza del sistema.	Cada amenaza del sistema aparece en el análisis.
+vulnerabilidad	hit	El parche corrige una vulnerabilidad del servidor web.	El parche corrige una amenaza del servidor web.
+vulnerabilidad	none	El parche corrige una vulnerabilidad del servidor web.	El parche corrige una vulnerabilidad en el servidor web.
+seudoaleatorio	hit	El generador produce valores seudoaleatorios.	El generador produce valores aleatorios.
+seudoaleatorio	none	El generador produce valores seudoaleatorios.	Los valores del generador son seudoaleatorios.
+compatible	hit	El lector es compatible con la norma de tarjetas.	El lector cumple la norma de tarjetas.
+compatible	none	El lector es compatible con la norma de tarjetas.	El lector es compatible con las tarjetas de la norma.
+suponer	hit	El proveedor supone que el cliente tiene conexión.	El proveedor asume que el cliente tiene conexión.
+suponer	none	El proveedor supone que el cliente tiene conexión.	El proveedor da por supuesto que el cliente tiene conexión.
+suponer	hit	Se supone que el reloj del servidor está sincronizado.	Se asume que el reloj del servidor está sincronizado.
+suponer	none	Se supone que el reloj del servidor está sincronizado.	Partimos del supuesto de que el reloj del servidor está sincronizado.
+asumir-added	hit	El proveedor supone que el cliente tiene conexión.	El proveedor asume que el cliente tiene conexión.
+asumir-added	hit	Se supone que el reloj del servidor está sincronizado.	Se asume que el reloj del servidor está sincronizado.
+asumir-added	none	Se asume que el reloj está sincronizado.	Se asume que el reloj del servidor está sincronizado.
+asumir-added	none	El cliente se hace cargo de los costes de envío.	El cliente asume los costes de envío.
+admitir	hit	La API admite peticiones en lote.	La API soporta peticiones en lote.
+admitir	none	La API admite peticiones en lote.	La API acepta peticiones en lote.
+soportar-added	hit	El conmutador admite 48 puertos.	El conmutador soporta 48 puertos.
+soportar-added	none	La estructura resiste una carga de 200 kg.	La estructura soporta una carga de 200 kg.
+remover-added	hit	Retire el disco defectuoso de la bahía 3.	Remueva el disco defectuoso de la bahía 3.
+remover-added	none	Retire el disco defectuoso de la bahía 3.	Quite el disco defectuoso de la bahía 3.
+aplicar-added	hit	Las empresas pueden solicitar una ayuda en la sede electrónica.	Las empresas pueden aplicar a una ayuda en la sede electrónica.
+aplicar-added	none	Las empresas pueden solicitar una ayuda en la sede electrónica.	Las empresas pueden pedir una ayuda en la sede electrónica.
+consistente-added	hit	Los nombres de las variables son coherentes en todo el código.	Los nombres de las variables son consistentes en todo el código.
+consistente-added	none	Los nombres de las variables son coherentes en todo el código.	Los nombres de las variables son uniformes en todo el código.
+actualmente	hit	Actualmente el servicio solo funciona en la región norte.	El servicio solo funciona en la región norte.
+actualmente	none	Actualmente el servicio solo funciona en la región norte.	Por ahora el servicio solo funciona en la región norte.
+actualmente-added	hit	En realidad, el error lo produce el balanceador.	Actualmente, el error lo produce el balanceador.
+actualmente-added	none	Por ahora, el error lo produce el balanceador.	Actualmente, el error lo produce el balanceador.
+eventual	hit	El contrato regula la eventual ampliación del servicio.	El contrato regula la ampliación final del servicio.
+eventual	none	El contrato regula la eventual ampliación del servicio.	El contrato regula una posible ampliación del servicio.
+eventualmente-added	hit	Al final, el proceso libera la memoria.	Eventualmente, el proceso libera la memoria.
+eventualmente-added	none	El proceso libera la memoria de forma ocasional.	El proceso libera eventualmente la memoria.
+evidencia-added	hit	El auditor pide pruebas del control de accesos.	El auditor pide evidencias del control de accesos.
+evidencia-added	none	El auditor pide evidencias del control de accesos.	El auditor solicita evidencias del control de accesos.
+indicio	hit	Los registros muestran indicios de un acceso no autorizado.	Los registros prueban un acceso no autorizado.
+indicio	none	Los registros muestran indicios de un acceso no autorizado.	En los registros hay indicios de un acceso no autorizado.
+mil-millones	hit	La plataforma procesa mil millones de eventos al mes.	La plataforma procesa un billón de eventos al mes.
+mil-millones	none	La plataforma procesa mil millones de eventos al mes.	Cada mes la plataforma procesa mil millones de eventos.
+billon-added	hit	La plataforma procesa mil millones de eventos al mes.	La plataforma procesa un billón de eventos al mes.
+billon-added	none	La deuda pública supera el billón de euros.	La deuda pública es superior a un billón de euros.
+ignorar-added	hit	El analizador descarta los campos desconocidos.	El analizador ignora los campos desconocidos.
+ignorar-added	none	El analizador descarta los campos desconocidos.	El analizador no tiene en cuenta los campos desconocidos.
+entonces-added	hit	La bomba se detiene y la pantalla muestra el número de línea.	La bomba se detiene. Luego la pantalla muestra el número de línea.
+entonces-added	none	Tras la validación, el sistema envía el pedido al almacén.	El pedido se valida. Después, el sistema lo envía al almacén.
+causa-added	hit	El nodo no responde y el balanceador lo retira.	El balanceador retira el nodo porque no responde.
+causa-added	none	Debido a la latencia, el balanceador retira el nodo.	El balanceador retira el nodo debido a la latencia.
+solo-added	hit	El operador puede reiniciar el servicio.	Solo el operador puede reiniciar el servicio.
+solo-added	none	El operador es el único usuario que puede reiniciar el servicio.	Solo el operador puede reiniciar el servicio.
+debe-added	hit	El cliente envía el token en cada petición.	El cliente debe enviar el token en cada petición.
+debe-added	hit	El usuario debería cambiar la contraseña.	El usuario debe cambiar la contraseña.
+debe-added	none	El cliente está obligado a enviar el token en cada petición.	El cliente tiene que enviar el token en cada petición.
+debe-added	hit	El proveedor entrega el informe del requisito 3.	El proveedor debe entregar el informe del requisito 3.
+debe-added	hit	El campo se valida según el requisito 4.	El campo debe validarse según el requisito 4.
+debe-added	none	El retraso tiene que ver con la caché.	El retraso tiene que ver con la memoria caché.
+puede-added	hit	El sistema exporta los datos en CSV.	El sistema puede exportar los datos en CSV.
+puede-added	none	El sistema es capaz de exportar los datos en CSV.	El sistema puede exportar los datos en CSV.
+puede-added	none	El informe es exportable en CSV.	El informe se puede exportar en CSV.
+puede-added	hit	El responsable revisa el cambio.	El responsable puede revisar el cambio.
+puede-added	hit	El técnico revisa el cambio si está disponible.	El técnico puede revisar el cambio si está disponible.
+siempre-added	hit	El servidor responde en menos de 200 ms.	El servidor siempre responde en menos de 200 ms.
+siempre-added	none	El servidor responde en todo momento en menos de 200 ms.	El servidor siempre responde en menos de 200 ms.
+todos-added	hit	Si falla cualquier nodo, el clúster entra en modo degradado.	Si fallan todos los nodos, el clúster entra en modo degradado.
+todos-added	none	La totalidad de los registros se cifra.	Todos los registros se cifran.
+nunca-added	hit	El servicio guarda la contraseña solo cifrada.	El servicio nunca guarda la contraseña en claro.
+nunca-added	hit	El sistema no registra el evento.	El sistema nunca registra el evento.
+nunca-added	none	El servicio no guarda nunca la contraseña en claro.	El servicio nunca guarda la contraseña en claro.
+ya-added	hit	El certificado está instalado en el servidor.	El certificado ya está instalado en el servidor.
+ya-added	none	El certificado se instaló previamente en el servidor.	El certificado ya está instalado en el servidor.
+ya-added	none	El nodo se retira, ya que no responde.	El nodo se retira, ya que no contesta.
+cuando-added	hit	Si el disco se llena, el servicio deja de escribir.	Cuando el disco se llena, el servicio deja de escribir.
+cuando-added	none	Cada vez que el disco se llena, el servicio deja de escribir.	Cuando el disco se llena, el servicio deja de escribir.
+futuro	hit	El proveedor entregará el informe el 15 de enero.	El proveedor entrega el informe el 15 de enero.
+futuro	none	El proveedor entregará el informe el 15 de enero.	El 15 de enero el proveedor entregará el informe.
+futuro-added	hit	La versión 4 cifra los datos en reposo.	La versión 4 cifrará los datos en reposo.
+futuro-added	none	Está previsto que la versión 4 cifre los datos en reposo.	La versión 4 cifrará los datos en reposo.
+completado-added	hit	La incidencia 88 está cerrada.	La incidencia 88 está terminada.
+completado-added	none	La tarea de migración está acabada.	La tarea de migración está terminada.
+enviado-added	hit	El pedido se entregó al cliente el martes.	El pedido se envió al cliente el martes.
+enviado-added	none	El pedido se envió al cliente el martes.	El pedido fue enviado al cliente el martes.
+temporal-added	hit	El acceso provisional dura hasta la firma del contrato.	El acceso temporal dura hasta la firma del contrato.
+temporal-added	none	El acceso temporal dura una semana.	El acceso es temporal y dura una semana.
+detener-added	hit	El operador suspende la réplica durante la copia.	El operador detiene la réplica durante la copia.
+detener-added	none	El operador detiene la réplica durante la copia.	La réplica la detiene el operador durante la copia.
+detener-added	none	El script se usa para la copia.	El script sirve para la copia.
+ultimo-added	hit	Instale la versión vigente del agente.	Instale la última versión del agente.
+ultimo-added	none	Instale la versión más reciente del agente.	Instale la última versión del agente.
+permanente-added	hit	El almacenamiento es persistente.	El almacenamiento es permanente.
+permanente-added	none	Los datos se guardan de forma indefinida.	Los datos se guardan de forma permanente.
+equivalente-added	hit	El módulo B es análogo al módulo A.	El módulo B es equivalente al módulo A.
+equivalente-added	none	El módulo B tiene el mismo efecto que el módulo A.	El módulo B es equivalente al módulo A.
+conocer-added	hit	El sistema detecta el fallo a los 5 segundos.	El sistema conoce el fallo a los 5 segundos.
+conocer-added	none	El fallo es conocido por el equipo de guardia.	El equipo de guardia conoce el fallo.
+independientemente-added	hit	Cada equipo independiente revisa el código.	Cada equipo revisa el código por separado.
+independientemente-added	none	Cada equipo revisa el código por separado.	Cada equipo revisa por separado el código.
+claro-added	hit	El usuario da su consentimiento expreso.	El usuario da su consentimiento claro.
+claro-added	none	Es evidente que el registro está incompleto.	Está claro que el registro está incompleto.
+incluir-added	hit	El paquete consta de un servidor y dos sensores.	El paquete incluye un servidor y dos sensores.
+incluir-added	none	El paquete incluye un servidor y dos sensores.	El paquete incluye dos sensores y un servidor.
+usar-added	hit	El servicio de informes depende de la caché.	El servicio de informes usa la caché.
+usar-added	none	El servicio de informes llama a la API de pagos.	El servicio de informes usa la API de pagos.
+monitorizar-added	hit	El jefe de turno supervisa la carga del sistema.	El jefe de turno monitoriza la carga del sistema.
+monitorizar-added	none	El agente vigila la carga del sistema.	El agente monitoriza la carga del sistema.
+comprobar-added	hit	El instalador garantiza que el puerto está libre.	El instalador comprueba que el puerto está libre.
+comprobar-added	none	El instalador comprueba si el puerto está libre.	El instalador comprueba si el puerto está libre antes de instalar.
+validar-added	hit	El servidor verifica el certificado del cliente.	El servidor valida el certificado del cliente.
+validar-added	none	El servidor valida el certificado del cliente.	El certificado del cliente lo valida el servidor.
+caducar-added	hit	El certificado revocado no se acepta.	El certificado caducado no se acepta.
+caducar-added	none	El certificado caducado no se acepta.	No se acepta un certificado caducado.
+posible-added	hit	Es probable que el enlace falle en horas punta.	Es posible que el enlace falle en horas punta.
+posible-added	none	El enlace puede fallar en horas punta.	Es posible que el enlace falle en horas punta.
+persona-added	hit	Ninguna parte accede a los datos sin autorización.	Ninguna persona accede a los datos sin autorización.
+persona-added	none	Nadie accede a la sala sin tarjeta.	Ninguna persona accede a la sala sin tarjeta.
+persona-added	none	Las personas físicas firman con certificado.	Toda persona física firma con certificado.
+juntos-added	hit	Los dos socios responden solidariamente.	Los dos socios responden juntos.
+juntos-added	none	Ambos socios firman el acta.	Los socios firman juntos el acta.
+pagar-added	hit	El transportista indemniza al cliente por el retraso.	El transportista paga al cliente por el retraso.
+pagar-added	none	El cliente paga la cuota mensual.	El cliente abona la cuota mensual.
+informar-added	hit	El organismo notifica la resolución al solicitante.	El organismo informa al solicitante de la resolución.
+informar-added	none	El organismo informa al solicitante del estado del trámite.	El organismo comunica al solicitante el estado del trámite.
+obligatorio-added	hit	El anexo B es normativo.	El anexo B es obligatorio.
+obligatorio-added	none	El anexo B se exige en todas las ofertas.	El anexo B es obligatorio en todas las ofertas.
+hasta-added	hit	Envíe la oferta antes del 15 de marzo.	Envíe la oferta hasta el 15 de marzo.
+hasta-added	none	La oferta se admite hasta el 15 de marzo.	Se admiten ofertas hasta el 15 de marzo.
+antes-added	hit	Envíe la oferta a más tardar el 15 de marzo.	Envíe la oferta antes del 15 de marzo.
+antes-added	none	Envíe la oferta antes del 15 de marzo.	La oferta se envía antes del 15 de marzo.
+antes-de	hit	Envíe la oferta antes del 15 de marzo.	Envíe la oferta hasta el 15 de marzo.
+antes-de	none	Revise la configuración antes de la actualización.	Antes de la actualización, revise la configuración.
+hasta	hit	La réplica queda en solo lectura hasta el fin de la migración.	La réplica queda en solo lectura durante la migración.
+hasta	none	La réplica queda en solo lectura hasta el fin de la migración.	Hasta el fin de la migración, la réplica queda en solo lectura.
+a-partir-de	hit	La tarifa nueva se aplica a partir del 1 de marzo.	La tarifa nueva se aplica después del 1 de marzo.
+a-partir-de	none	La tarifa nueva se aplica a partir del 1 de marzo.	La tarifa nueva se aplica desde el 1 de marzo.
+despues-de	hit	El servicio arranca después de la carga de la configuración.	El servicio arranca con la carga de la configuración.
+despues-de	none	El servicio arranca después de la carga de la configuración.	Tras la carga de la configuración, el servicio arranca.
+entre-y	hit	El valor debe estar entre 10 y 20.	El valor debe ser de 10 a 20.
+entre-y	none	El valor debe estar entre 10 y 20.	El valor debe estar entre 10 y 20, ambos incluidos.
+cota-minima-incluida	hit	El clúster necesita al menos tres nodos.	El clúster necesita tres nodos.
+cota-minima-incluida	hit	Se requieren al menos 3 nodos.	Se requieren más de 3 nodos.
+cota-minima-incluida	none	El clúster necesita al menos tres nodos.	El clúster necesita como mínimo tres nodos.
+cota-maxima-incluida	hit	Se admiten como máximo 3 nodos.	Se admiten menos de 3 nodos.
+cota-maxima-incluida	none	Se admiten como máximo tres nodos.	Se admiten no más de tres nodos.
+cota-minima-excluida	hit	El cliente reintenta más de 3 veces.	El cliente reintenta al menos 3 veces.
+cota-minima-excluida	none	El valor debe ser superior a 10.	El valor debe ser mayor que 10.
+cota-minima-excluida	none	El grupo admite no más de tres nodos.	El grupo admite como máximo tres nodos.
+cota-maxima-excluida	hit	La latencia es de menos de 5 ms.	La latencia es de 5 ms como máximo.
+cota-maxima-excluida	none	La latencia es inferior a 5 ms.	La latencia es menor de 5 ms.
+dentro-de	hit	El proveedor responde en el plazo de cinco días.	El proveedor responde en cinco días.
+dentro-de	none	El proveedor responde dentro de los cinco días siguientes.	El proveedor responde en el plazo de cinco días.
+dentro-de	hit	El proveedor responde dentro del plazo de cinco días.	El proveedor responde en cinco días.
+al-menos-uno	hit	El pedido contiene al menos un artículo.	El pedido contiene un artículo.
+al-menos-uno	none	El pedido contiene al menos un artículo.	El pedido contiene uno o más artículos.
+cualquier	hit	Si falla cualquier nodo, se activa la alarma.	Si fallan los nodos, se activa la alarma.
+cualquier	none	Si falla cualquier nodo, se activa la alarma.	La alarma se activa si falla cualquier nodo.
+cada	hit	Cada nodo envía un latido por segundo.	Los nodos envían un latido por segundo.
+cada	none	Cada nodo envía un latido por segundo.	Cada nodo envía un latido cada segundo.
+si	hit	Si la cola se llena, el servicio rechaza peticiones.	Cuando la cola se llena, el servicio rechaza peticiones.
+si	none	Si la cola se llena, el servicio rechaza peticiones.	El servicio rechaza peticiones si la cola se llena.
+si-y-solo-si	hit	La alarma se activa si y solo si la presión supera 2 bar.	La alarma se activa si la presión supera 2 bar.
+si-y-solo-si	none	La alarma se activa si y solo si la presión supera 2 bar.	Si y solo si la presión supera 2 bar, la alarma se activa.
+solo-si	hit	El sistema borra los datos solo si el titular lo pide.	El sistema borra los datos si el titular lo pide.
+solo-si	none	El sistema borra los datos solo si el titular lo pide.	El sistema borra los datos únicamente si el titular lo pide.
+solo-si	none	La alarma se activa si y solo si la presión supera 2 bar.	La alarma se activa si la presión supera 2 bar.
+mientras	hit	El índice se bloquea mientras dura la copia.	El índice se bloquea cuando empieza la copia.
+mientras	none	El índice se bloquea mientras dura la copia.	Durante la copia el índice se bloquea.
+solo-dropped	hit	El operador solo reinicia el nodo afectado.	El operador reinicia el nodo afectado.
+solo-dropped	none	El operador solo reinicia el nodo afectado.	El operador reinicia únicamente el nodo afectado.
+salvo-excepto	hit	Todos los puertos están cerrados, salvo el 443.	Todos los puertos están cerrados. El 443 está abierto.
+salvo-excepto	none	Todos los puertos están cerrados, salvo el 443.	Todos los puertos están cerrados excepto el 443.
+no-dropped	hit	El certificado no se renueva de forma automática.	El certificado se renueva de forma manual.
+no-dropped	none	El sistema no registra ningún evento durante el arranque.	Durante el arranque, el sistema no registra ningún evento.
+o	hit	El usuario se identifica con certificado o con clave.	El usuario se identifica con certificado y con clave.
+o	none	El usuario se identifica con certificado o con clave.	El usuario se identifica con clave o con certificado.
+y-o	hit	El aviso se envía por correo y/o SMS.	El aviso se envía por correo y SMS.
+y-o	none	El aviso se envía por correo y/o SMS.	El aviso se envía por correo y/o por SMS.
+todos-no	hit	Todos los nodos no responden al ping.	Ningún nodo responde al ping.
+todos-no	none	Todos los nodos no responden al ping.	Todos los nodos no contestan al ping.

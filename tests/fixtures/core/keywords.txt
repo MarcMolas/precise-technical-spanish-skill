@@ -1,0 +1,3 @@
+# Palabras clave que declara el documento
+SE PROHÍBE
+ES NECESARIO

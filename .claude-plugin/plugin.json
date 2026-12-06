@@ -1,16 +1,22 @@
 {
-  "name": "simplified-technical-spanish",
-  "description": "Makes Claude write and review Spanish technical documentation in a controlled Spanish: one term per thing, 25 words per instruction, and findings that cite the rule. Modeled on ASD-STE100. An independent project.",
-  "version": "0.1.0",
+  "name": "precise-technical-spanish",
+  "description": "Makes Claude write, rewrite, and review technical Spanish that a reader understands at the first reading: strict precision rules (the actor behind a «se» form, the referent of «su», the force of «puede» and «deberá»), coherence rules above the sentence, judgment on legibility, meaning checks at the depth the owner chooses, cell mode for dense table cells, the owner's facts to settle open questions, and findings that cite the rule.",
+  "version": "0.2.0",
   "author": {
     "name": "Marc Molas"
   },
+  "repository": "https://github.com/MarcMolas/precise-technical-spanish-skill",
   "license": "MIT",
   "keywords": [
     "agent-skills",
     "claude-skills",
     "technical-writing",
-    "controlled-language",
-    "spanish"
+    "spanish",
+    "technical-spanish",
+    "precise-technical-spanish",
+    "plain-language",
+    "requirements",
+    "documentation-review",
+    "coherence"
   ]
 }

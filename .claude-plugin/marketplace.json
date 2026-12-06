@@ -1,20 +1,23 @@
 {
-  "name": "simplified-technical-spanish",
+  "name": "precise-technical-spanish",
   "owner": {
     "name": "Marc Molas"
   },
-  "description": "Simplified Technical Spanish for Claude: controlled Spanish for technical documentation.",
+  "description": "Precise Technical Spanish for Claude: Spanish technical writing that is exact, coherent, and legible, understood at the first reading, with no fixed word list and no numeric limit as a rule.",
   "plugins": [
     {
-      "name": "simplified-technical-spanish",
+      "name": "precise-technical-spanish",
       "source": "./",
-      "description": "Writes and reviews Spanish technical text with a rule set of 49 rules modeled on ASD-STE100, with rule-cited findings and the origin of every rule.",
+      "version": "0.2.0",
+      "description": "Writes, rewrites, and reviews Spanish specifications, procedures, runbooks, white papers, contracts, roadmaps, and READMEs to 28 rules for precision, coherence, legibility, and meaning protection, at three depths of rewrite, with findings that cite the rule.",
       "category": "productivity",
       "keywords": [
         "agent-skills",
         "technical-writing",
-        "controlled-language",
-        "spanish"
+        "spanish",
+        "plain-language",
+        "requirements",
+        "coherence"
       ]
     }
   ]

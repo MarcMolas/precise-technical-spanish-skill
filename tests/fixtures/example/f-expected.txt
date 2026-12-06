@@ -1,0 +1,2 @@
+# F2: la migración a la PAU de la que depende la cita previa desde la aplicación móvil es RM-71
++ RM-71

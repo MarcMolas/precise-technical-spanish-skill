@@ -1,0 +1,6 @@
+# Reglas de la casa: punto decimal en esta especificación
+~ 0,75 => 0.75
+# Esquema aprobado (cold-reader rewrite): REQ-9 pasa al apartado 4
+- REQ-9
+# Esquema aprobado (cold-reader rewrite): REQ-12 llega desde el apartado 5
++ REQ-12

@@ -1,0 +1,3 @@
+Este párrafo explica con qué retraso ve el operador el nivel de cada depósito y qué periodo cubren las lecturas de que dispone. Una unidad terminal remota (UTR) es el equipo que mide el nivel de agua de un depósito. Cada UTR envía sus lecturas al servidor central cada 5 minutos. El panel de la sala de control muestra cada lectura en cuanto llega al servidor central. Las lecturas de más de dos años se borran el primer día de cada mes. El servidor central archiva cada lectura en la base de datos histórica. Por estas razones, el operador ve el nivel de cada depósito con un retraso de 5 minutos como máximo y dispone de las lecturas de los dos últimos años.
+
+La sala de control tiene dos puestos de operador.

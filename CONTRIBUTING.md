@@ -1,14 +1,17 @@
 # Contributing
 
-Corrections and improvements are welcome. The rule set draws on works whose owners have not given permission to reproduce them, so every contribution must follow these rules. Read [NOTICE.md](NOTICE.md) first.
+Corrections and improvements are welcome. The skill draws on works whose owners have not given permission to reproduce them, so every contribution follows these rules. Read [NOTICE.md](NOTICE.md) first.
 
-1. **Never add material from the sources.** No text, examples, rule wording, or dictionary entries from the ETS thesis, the STS paper, the works of the RAE and ASALE, ASD-STE100, or any other standard. This applies to every file, including word lists, tests, and issue or pull request text.
-2. **Never add files from `sources/`.** That directory is a private working library and is ignored by git. Do not commit it, copy from it, or force-add anything in it. Do not add any PDF.
-3. **Write original Spanish examples.** Describe what a rule requires in your own words, and write your own before and after pair.
-4. **Attribute a position only after reading it at the source.** If you could not read the source itself, mark the position as the skill's own preference, or say that it rests on a secondary report.
-5. **Record the origin of every rule.** Each new or changed rule gets its row in [`sources-guide.md`](skills/simplified-technical-spanish/references/sources-guide.md), with its origin or the reason for an own choice.
-6. **Make Spanish examples obey the skill's own rules.** An "after" example that breaks a rule of this rule set is a bug.
-7. **Do not copy vendor style guides.** You can cite the practice of a style guide by name, in your own words. Do not paste its text.
-8. **Use plain, sober wording.** Do not describe the skill as a standard, or as official, certified, approved, or compliant.
+1. **Original examples only.** Write every example sentence yourself, in Spanish, from a generic technical field (network protocols, APIs, databases, operations, hardware, clinical devices, finance operations, public e-services). Do not take examples, names, or terms from a private document, a client project, or your employer's material. Describe what a rule requires in your own words.
+2. **No material from a source or from a copyrighted standard.** No text, rule wording, dictionary entry, definition, word list, or example from ASD-STE100 or any other standard, from the ETS thesis or the STS paper, or from the works of the RAE and ASALE, in any file, test, fixture, issue, or pull request. Do not copy vendor or project style guides either: you can cite the practice of a guide by name, in your own words.
+3. **Nothing from `sources/`.** That directory is a private working library and is ignored by git. Do not commit it, copy from it, or force-add anything in it. Do not add any PDF.
+4. **Attribute a position only after reading it at the source.** Read it in the work itself or on the publisher's own site. If you could not, state the position as this skill's own choice, with its reason, or say that it rests on a secondary report. Record the origin of every new or changed position in [`sources-guide.md`](skills/precise-technical-spanish/references/sources-guide.md), with how it was read.
+5. **Cite the rule identifiers of this skill.** Refer to a rule as P4, L1, or M3, with its name where it helps. The identifiers and subjects match those of Precise Technical English, so that findings are comparable: do not renumber them. A new rule needs a stable identifier, a reason, a weak and a precise example, and checks.
+6. **Spanish examples are correct Spanish.** Full orthography (accents, «ñ», opening «¿» and «¡»), natural technical Spanish, and no regional form unless the example is about it. A precise example obeys the rules of the skill and keeps the meaning of the weak one; one that breaks a rule or changes the meaning is a bug.
+7. **A near-synonym trap states the difference.** A new row in [the trap list](skills/precise-technical-spanish/references/near-synonym-traps.md) gives the precise word, the tempting replacement, and both meanings; a new rule in `scripts/traps.tsv` states the difference in its note. A pair without a stated difference is not accepted.
+8. **Sober wording.** Never describe the skill or its output as official, certified, approved, or compliant with any standard, or as a norm of Spanish. No hype and no intensifiers.
+9. **Follow the method.** Text in the skill files obeys its own rules: one name for one thing, exact force, no numeric limit stated as a rule, American spelling in English text.
+10. **Scripts stay standard library only, and each change comes with a test.** Scripts use Python 3 and its standard library, nothing else. Add or change a test in `tests/` for every change to a script, with invented fixtures, and run `python3 -m unittest discover -s tests -v` before you open a pull request.
+11. **Private test material stays under `_private/`.** Documents from a real project, used to try the skill, and their results go only under `_private/`, which git ignores. Never commit them, and never quote them in a test, an issue, or a pull request.
 
 Pull requests that break these rules are closed.

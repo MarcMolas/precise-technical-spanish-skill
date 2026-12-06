@@ -1,0 +1,1 @@
+Construido; en producción desde el 2026-01-19: cita previa en la sede electrónica, que sustituyó a la cita por correo electrónico; recordatorio por SMS. Previsto: cita previa desde la aplicación móvil, después de la migración a la PAU. La cita telefónica se mantiene para el servicio de padrón hasta que el centro de llamadas termine su migración.

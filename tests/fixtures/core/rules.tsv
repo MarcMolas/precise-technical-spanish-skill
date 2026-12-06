@@ -1,0 +1,4 @@
+# Reglas de prueba para sweep.py: una en cada dirección.
+id	direction	pattern	counter	note
+hasta-dropped	forward	\bhasta\b	\bhasta\b	'hasta' marca un límite que puede incluir el extremo o no; 'antes de' lo excluye.
+debe-added	reverse	\bdebe\b	\bdeberá\b|\btiene que\b	La reescritura añade una obligación que el original no tiene.
